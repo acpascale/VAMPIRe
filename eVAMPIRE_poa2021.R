@@ -4,7 +4,7 @@
 ##   Updated:        August 2026
 ##   Updated:        September 2026 -- cleaned and modularized code using Claude Sonnet 5 Medium, "Convert code to best practice R with function calls"
 ##   Updated:        November 2026 -- move away from gradient to five specified colors (using Chat GPT to recode)
-##
+##   Updated:        December 2026 -- re-specify color bins (0,2,4,6,8,10)
 
 ##   Datasets not included as owned by ABS, AAA, AECR: 
 ##   [1] Postcodes and Postal Areas, ABS - https://www.abs.gov.au/websitedbs/censushome.nsf/home/factsheetspoa?opendocument&navpos=450
@@ -77,6 +77,7 @@ save_evampire_map <- function(post, df, fill_var, year, out_path, width, height,
   
   # Six boundaries defining five equal-width bands [chat GPT]
   fill_breaks <- seq(fill_limits[1], fill_limits[2], length.out = 6)
+  if ( fill_var == "eVAM" ) { fill_breaks <- c ( 0 , 3 , 4 , 5 , 6 , 10 ) }
   
   p <- ggplot(merged) +
     geom_sf(aes(fill = .data[[fill_var]]), size = 0.02) +

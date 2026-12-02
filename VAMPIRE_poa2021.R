@@ -94,6 +94,7 @@ save_vampire_map <- function(post, df, fill_var, year, out_path, width, height, 
   
   # Six boundaries defining five equal-width bands [chat GPT]
   fill_breaks <- seq(fill_limits[1], fill_limits[2], length.out = 6)
+  if ( fill_var == "VAM" ) { fill_breaks <- c ( 0 , 9 , 14 , 16 , 18 , 30 ) }
   
   p <- ggplot(merged) +
     geom_sf(aes(fill = .data[[fill_var]]), size = 0.02) +
